@@ -41,7 +41,7 @@ O **Flatpak** cobre vários apps proprietários não disponíveis nos repositór
 - Discord *(não está nos repos oficiais)*
 - Podman Desktop
 - DBeaver Community
-- OnlyOffice
+- OnlyOffice *(o **LibreOffice**, pré-instalado no KDE, é removido em favor dele)*
 
 ### Apps de Repositórios de Terceiros
 Instalados a partir dos repositórios oficiais dos próprios fornecedores:
@@ -120,10 +120,11 @@ Você precisará confirmar digitando `sim`. Remove os pacotes zypper/Flatpak pri
 4. ✅ Instala pacotes dos repositórios oficiais (+ pattern `devel_basis`)
 5. ✅ Instala a **JetBrainsMono Nerd Font**
 6. ✅ Configura Flatpak (Flathub) e instala aplicações Flatpak
-7. ✅ Instala apps de repositórios de terceiros (Brave, VS Code)
-8. ✅ Instala pacotes globais do npm (Angular CLI)
-9. ✅ Configura Kitty + Fish + Oh My Fish (tema agnoster)
-10. ✅ Habilita serviços e adiciona o usuário ao grupo `docker`
+7. ✅ Remove o **LibreOffice** (usaremos o OnlyOffice)
+8. ✅ Instala apps de repositórios de terceiros (Brave, VS Code)
+9. ✅ Instala pacotes globais do npm (Angular CLI)
+10. ✅ Configura Kitty + Fish + Oh My Fish (tema agnoster)
+11. ✅ Habilita serviços e adiciona o usuário ao grupo `docker`
 
 ## 🐛 Solução de Problemas
 

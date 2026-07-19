@@ -280,6 +280,27 @@ install_flatpak_apps() {
     print_success "Aplicações Flatpak instaladas"
 }
 
+# Remove o LibreOffice (vem pré-instalado no KDE) já que usaremos o OnlyOffice
+remove_libreoffice() {
+    print_header "Removendo LibreOffice (usaremos o OnlyOffice)"
+
+    # Lista todos os pacotes libreoffice-* atualmente instalados
+    local lo_packages
+    lo_packages="$(rpm -qa --qf '%{NAME}\n' 'libreoffice*' 2>/dev/null)"
+
+    if [[ -z "$lo_packages" ]]; then
+        print_success "LibreOffice não está instalado — nada a remover"
+        return
+    fi
+
+    print_info "Removendo pacotes do LibreOffice..."
+    # --clean-deps remove também as dependências que ficarem órfãs
+    echo "$lo_packages" | xargs -r run_sudo zypper --non-interactive remove --clean-deps \
+        || print_error "Falha ao remover o LibreOffice"
+
+    print_success "LibreOffice removido"
+}
+
 # Instala pacotes de repositórios de terceiros (Brave, VS Code)
 install_thirdparty_repos() {
     print_header "Instalando apps de repositórios de terceiros"
@@ -451,6 +472,9 @@ main() {
     echo ""
 
     install_flatpak_apps
+    echo ""
+
+    remove_libreoffice
     echo ""
 
     install_thirdparty_repos
